@@ -1,0 +1,18 @@
+.theme-toggle {
+  margin: 20px auto;
+  display: block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #ffb347, #ffcc33);
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #ffcc33, #ffb347);
+}
