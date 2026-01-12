@@ -28,6 +28,45 @@ header h1 {
   letter-spacing: 1px;
 }
 
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 24px;
+}
+
+.tagline {
+  margin: 6px 0 4px;
+  font-weight: 500;
+}
+
+.sync-info {
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.profile-chip {
+  background: rgba(255,255,255,0.15);
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-align: left;
+  min-width: 160px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3);
+}
+
+.profile-chip span {
+  display: block;
+  font-weight: 600;
+}
+
+.profile-chip small {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
 .nav-buttons {
   margin-top: 10px;
 }
@@ -42,6 +81,11 @@ header h1 {
   cursor: pointer;
   transition: 0.3s;
   font-weight: bold;
+}
+
+.nav-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .nav-buttons button:hover {
@@ -69,6 +113,46 @@ section {
   padding: 25px;
   border-radius: 15px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.filters {
+  max-width: 900px;
+}
+
+.insights,
+.timeline {
+  max-width: 900px;
+}
+
+.filter-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.filter-actions button {
+  flex: 1;
+  min-width: 120px;
+  background: linear-gradient(90deg, #14b8a6, #0ea5e9);
+}
+
+.filter-actions button:nth-child(2) {
+  background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+.filter-actions button:nth-child(3) {
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+}
+
+.filter-actions button:nth-child(4) {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
 }
 
 .App.dark section {
@@ -148,6 +232,35 @@ button[type="submit"]:hover {
   font-size: 15px;
 }
 
+.session-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.session-meta {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.favorite-btn {
+  background: rgba(0,0,0,0.1);
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 40px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-btn.active {
+  background: rgba(0,0,0,0.25);
+}
+
 .session-buttons {
   display: flex;
   justify-content: flex-end;
@@ -183,6 +296,20 @@ button[type="submit"]:hover {
   transform: scale(1.08);
 }
 
+.info-card {
+  background: rgba(14,165,233,0.12);
+  border: 1px solid rgba(14,165,233,0.4);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.info-card.success {
+  background: rgba(34,197,94,0.18);
+  border-color: rgba(34,197,94,0.5);
+}
+
 /* About Section */
 .about p {
   font-size: 16px;
@@ -192,4 +319,98 @@ button[type="submit"]:hover {
 
 .App.dark .about p {
   color: #ddd;
+}
+
+/* Insights */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.insight-card {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border-radius: 14px;
+  padding: 18px;
+  color: white;
+  box-shadow: 0 4px 10px rgba(16,185,129,0.25);
+}
+
+.insight-card strong {
+  font-size: 28px;
+}
+
+.highlight-card {
+  background: rgba(15,118,110,0.1);
+  border-left: 4px solid #0f766e;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.subject-breakdown ul {
+  list-style: none;
+  padding: 0;
+}
+
+.subject-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+/* Timeline */
+.timeline ol {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline li {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.timeline-date {
+  min-width: 120px;
+  font-weight: bold;
+  color: #4f46e5;
+}
+
+.timeline-details {
+  background: rgba(99,102,241,0.1);
+  padding: 12px;
+  border-radius: 12px;
+  flex: 1;
+}
+
+.timeline-notes {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+/* Login */
+.login-section form {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.error-text {
+  color: #fee2e2;
+  background: rgba(239,68,68,0.4);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.muted {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.App.dark .muted {
+  color: #9ca3af;
 }

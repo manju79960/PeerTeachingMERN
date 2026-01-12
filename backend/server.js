@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import sessionRoutes from "./routes/sessionRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -12,10 +13,11 @@ app.use(express.json());
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log("✅ MongoDB Connected");
-    console.log("📘 Connected to DB:", mongoose.connection.name); // 👈 Add this line
+    console.log("📘 Connected to DB:", mongoose.connection.name); 
   })
   .catch((err) => console.error("❌ MongoDB Connection Error:", err));
 
+app.use("/api/auth", authRoutes);
 app.use("/api/sessions", sessionRoutes);
 
 const PORT = process.env.PORT || 5000;

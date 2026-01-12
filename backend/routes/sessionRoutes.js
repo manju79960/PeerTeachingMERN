@@ -1,12 +1,19 @@
 import express from "express";
 import Session from "../models/Session.js";
+import optionalAuth from "../middleware/optionalAuth.js";
 
 const router = express.Router();
 
-// POST - Add session
-router.post("/", async (req, res) => {
+// POST - Add session (auth optional to preserve legacy flow)
+router.post("/", optionalAuth, async (req, res) => {
   try {
-    const newSession = new Session(req.body);
+    const payload = {
+      ...req.body,
+      createdBy: req.user
+        ? { name: req.user.name, email: req.user.email }
+        : undefined,
+    };
+    const newSession = new Session(payload);
     const savedSession = await newSession.save();
     res.status(201).json(savedSession);
   } catch (error) {
@@ -25,7 +32,7 @@ router.get("/", async (req, res) => {
 });
 
 // DELETE - Delete session
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", optionalAuth, async (req, res) => {
   try {
     await Session.findByIdAndDelete(req.params.id);
     res.json({ message: "Session deleted" });
@@ -35,7 +42,7 @@ router.delete("/:id", async (req, res) => {
 });
 
 // PUT - Edit session
-router.put("/:id", async (req, res) => {
+router.put("/:id", optionalAuth, async (req, res) => {
   try {
     const updated = await Session.findByIdAndUpdate(req.params.id, req.body, { new: true });
     res.json(updated);
